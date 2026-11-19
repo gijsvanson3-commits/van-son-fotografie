@@ -1,6 +1,10 @@
 Options -MultiViews
 RewriteEngine On
 
+# www gaat in één stap naar https zonder www (ook vanaf http://www).
+RewriteCond %{HTTP_HOST} ^www\.vansonfotografie\.nl$ [NC]
+RewriteRule ^(.*)$ https://vansonfotografie.nl/$1 [R=301,L]
+
 # Alleen het publieke aanvraagendpoint is rechtstreeks toegankelijk.
 RewriteRule ^(?:tests|tools)(?:/|$) - [F,L,NC]
 RewriteRule ^api/(?!fotoshoot\.php$) - [F,L,NC]
