@@ -449,12 +449,12 @@ body.v2 {
 }
 
 /* ---------- Kop van een sectie ---------- */
+/* Kop met de korte uitleg er direct onder, links uitgelijnd: zo lees je ze als één blok. */
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: end;
-  gap: var(--space-lg) var(--gap-columns);
-  margin-bottom: var(--space-2xl);
+  justify-items: start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
 }
 
 .section-head__aside {
@@ -466,8 +466,7 @@ body.v2 {
 
 @media (max-width: 60rem) {
   .section-head {
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-lg);
   }
 }
 
