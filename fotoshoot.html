@@ -28,9 +28,11 @@
 </head>
 <body class="shoot-page">
   <a class="shoot-skip" href="#fotoshoot">Direct naar de fotoshootconfigurator</a>
-  <header class="site-nav">
+  <header class="site-nav" data-site-nav>
     <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
       <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span data-menu-label>Menu</span></button>
+      <div class="site-nav__menu" id="site-menu">
       <ul class="site-nav__links">
         <li><a href="/#commercial">Opdrachten</a></li>
         <li><a href="/#about">Over mij</a></li>
@@ -40,8 +42,10 @@
         <li><a href="/#contact">Contact</a></li>
       </ul>
       <a class="btn site-nav__action" href="/fotoshoot" aria-current="page">Prijscalculator</a>
+    </div>
     </nav>
   </header>
+  <script src="/nav.js"></script>
   <main class="page-shell shoot-shell" id="fotoshoot">
     <section class="shoot-intro" aria-labelledby="shoot-title">
       <h1 id="shoot-title">Stel jouw fotoshoot samen</h1>

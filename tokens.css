@@ -21,7 +21,7 @@
   --color-focus: #622b14; --color-focus-on-ink: #ffbc4c;
   /* De donkere band (contact): bruin papier met crème tekst. */
   --color-band: #622b14; --color-band-ink: #fff8de; --color-band-muted: #f4dcc0;
-  --color-scrim: rgba(40, 16, 6, 0.62);
+  --color-scrim: rgba(40, 16, 6, 0.62); --color-shadow: rgba(98, 43, 20, 0.35);
 
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif; --font-body: "Inter", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 900;

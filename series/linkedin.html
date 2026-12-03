@@ -32,9 +32,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat trek ik aan?","acceptedAnswer":{"@type":"Answer","text":"Kies iets waaraan je ziet dat het zakelijk is. Wat dat precies is, verschilt per vakgebied en type carrière. Veel mensen kiezen een mix van zakelijk en casual. Het belangrijkste: draag iets waarin jij je sterk voelt, dan straal je dat ook uit."}},{"@type":"Question","name":"Binnen of buiten?","acceptedAnswer":{"@type":"Answer","text":"Bij mooi weer het liefst buiten, vanwege het natuurlijke licht. Bij slecht weer zoeken we samen een goede plek binnen, bijvoorbeeld bij een groot raam."}},{"@type":"Question","name":"Kan de shoot op locatie?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ik kom naar je toe, bijvoorbeeld naar je kantoor of een plek die bij je past, waar in Nederland ook."}},{"@type":"Question","name":"Hoeveel foto's krijg ik?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van wat je nodig hebt. We spreken het vooraf af, zodat je precies weet wat je krijgt."}}]}</script>
 </head>
 <body class="serie-page">
-  <header class="site-nav">
+  <header class="site-nav" data-site-nav>
     <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
       <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span data-menu-label>Menu</span></button>
+      <div class="site-nav__menu" id="site-menu">
       <ul class="site-nav__links">
         <li><a href="/#commercial">Opdrachten</a></li>
         <li><a href="/#about">Over mij</a></li>
@@ -44,8 +46,10 @@
         <li><a href="/#contact">Contact</a></li>
       </ul>
       <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
+    </div>
     </nav>
   </header>
+  <script src="/nav.js"></script>
 
   <main class="serie-shell">
     <header class="serie-hero serie-hero--staand">

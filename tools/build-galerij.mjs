@@ -87,9 +87,11 @@ function img(p, { sizes, eager = false }) {
 
 function nav(current) {
   const link = (href, label, isCurrent) => `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  return `  <header class="site-nav">
+  return `  <header class="site-nav" data-site-nav>
     <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
       <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span data-menu-label>Menu</span></button>
+      <div class="site-nav__menu" id="site-menu">
       <ul class="site-nav__links">
         ${link('/#commercial', 'Opdrachten')}
         ${link('/#about', 'Over mij')}
@@ -99,8 +101,10 @@ function nav(current) {
         ${link('/#contact', 'Contact')}
       </ul>
       <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
+    </div>
     </nav>
-  </header>`;
+  </header>
+  <script src="/nav.js"></script>`;
 }
 
 function head({ title, description, url, image, extraScript = '' }) {

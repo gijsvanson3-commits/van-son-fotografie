@@ -32,7 +32,10 @@ let sunNavCloseTimer = null;
 let sunNavPinnedOpen = false;
 
 function getScrollOffset() {
-  return (topbar?.offsetHeight || 0) + 18;
+  // Op mobiel blijft de nieuwe kopbalk bovenaan staan; scroll dan tot net eronder.
+  const siteNav = document.querySelector("[data-site-nav]");
+  const stickyNav = siteNav && getComputedStyle(siteNav).position === "sticky" ? siteNav.offsetHeight : 0;
+  return (topbar?.offsetHeight || 0) + stickyNav + 18;
 }
 
 function clamp(value, min, max) {

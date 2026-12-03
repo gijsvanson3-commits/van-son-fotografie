@@ -222,42 +222,134 @@ body.v2 {
   outline-offset: 3px;
 }
 
+/* De menuknop bestaat alleen op smalle schermen. */
+.site-nav__toggle {
+  display: none;
+}
+
+.site-nav__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg) var(--space-xl);
+}
+
 @media (max-width: 60rem) {
-  .site-nav__inner {
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-lg);
+  /* Op mobiel blijft de balk bovenaan staan: woordmerk links, Menu rechts. */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    background: var(--color-paper);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
   }
 
-  /* Op smalle schermen één regel die opzij scrolt: zo blijft de kopbalk even hoog, ook als het lettertype later laadt. */
-  .site-nav__links {
+  .site-nav__inner {
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+    min-height: 64px;
+    padding-block: var(--space-xs);
+  }
+
+  .site-nav__brand {
+    font-size: 1.125rem;
+  }
+
+  .has-menu .site-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+
+  .has-menu .site-nav__toggle:hover,
+  .has-menu.is-open .site-nav__toggle {
+    background: var(--color-paper-2);
+  }
+
+  .has-menu .site-nav__toggle:active {
+    transform: translateY(1px);
+  }
+
+  /* Zonder JavaScript: alle links in één regel die opzij scrolt. */
+  .site-nav:not(.has-menu) .site-nav__menu {
     order: 3;
     width: calc(100% + 2 * var(--gutter));
     margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    flex-wrap: nowrap;
-    gap: 0 var(--space-lg);
+    padding: 0 var(--gutter) var(--space-xs);
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .site-nav__links li {
+  .site-nav:not(.has-menu) .site-nav__links {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav:not(.has-menu) .site-nav__links li {
     flex: none;
   }
-}
 
-@media (max-width: 40rem) {
-  .site-nav__action {
-    min-height: 44px;
-    padding-inline: var(--space-md);
-    font-size: var(--text-sm);
+  .site-nav:not(.has-menu) .site-nav__action {
+    display: none;
   }
 
-  .site-nav__links {
-    gap: 0 var(--space-md);
+  /* Met JavaScript: het menu klapt open als een paneel onder de balk. */
+  .has-menu .site-nav__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-lg);
+    padding: var(--space-sm) var(--gutter) var(--space-xl);
+    background: var(--color-paper);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    box-shadow: 0 24px 40px -24px var(--color-shadow);
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
   }
 
-  .site-nav__links a {
-    font-size: var(--text-sm);
+  .has-menu.is-open .site-nav__menu {
+    display: flex;
+  }
+
+  .has-menu .site-nav__links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .has-menu .site-nav__links li {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .has-menu .site-nav__links a {
+    display: flex;
+    min-height: 56px;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .has-menu .site-nav__action {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  /* De zon is op mobiel overbodig: het menu staat altijd bovenaan. */
+  .v2 .sun-nav {
+    display: none;
   }
 }
 
@@ -522,7 +614,7 @@ body.v2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 50%;
+  object-position: 62% 30%;
   transform: none;
   cursor: zoom-in;
 }
@@ -1036,4 +1128,271 @@ body.v2 {
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* ==========================================================================
+   Mobiel: de foto's gaan van rand tot rand en komen eerst.
+   ========================================================================== */
+@media (max-width: 60rem) {
+  /* Opening: eerst de foto over de hele breedte, dan de kop en de knop. */
+  .intro {
+    padding-top: 0;
+  }
+
+  .intro__grid {
+    gap: var(--space-lg);
+  }
+
+  .intro__photo {
+    order: -1;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .intro__frame {
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+  }
+
+  .intro__frame img {
+    object-position: 38% 45%;
+  }
+
+  .intro__photo figcaption {
+    padding-inline: var(--gutter);
+  }
+
+  .intro__text {
+    gap: var(--space-md);
+  }
+
+  .intro__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .intro__actions .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .intro__actions .text-link {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Over mij: staand portret van rand tot rand. */
+  .about {
+    padding-top: 0;
+  }
+
+  .about__photo {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .about__photo .about-photo-card {
+    aspect-ratio: 4 / 5;
+    border-radius: 0;
+  }
+
+  .about__photo .about-photo-card img {
+    object-position: 62% 30%;
+  }
+
+  /* Werkwijze: cijfer links, tekst rechts, compact onder elkaar. */
+  .steps__list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .steps__item {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    row-gap: var(--space-2xs);
+    padding-block: var(--space-lg);
+    border-top-width: 1px;
+  }
+
+  .steps__item::before {
+    grid-row: span 2;
+    font-size: var(--text-3xl);
+  }
+
+  .steps__item p {
+    max-width: none;
+  }
+
+  /* Contact: de grote knop over de hele breedte. */
+  .contact-band__action .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  /* Galerij: filters in één regel die opzij scrolt, alle foto's staand. */
+  .v2 .gallery-filterbar {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .v2 .gallery-filter {
+    flex: none;
+  }
+
+  .gallery-head {
+    padding-block: var(--space-xl) var(--space-lg);
+  }
+
+  .gallery-close__text .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  /* Seriepagina's: foto's van rand tot rand, minder ruimte ertussen. */
+  .serie-shell {
+    padding-inline: var(--gutter);
+  }
+
+  .serie-hero__media,
+  .serie-block--pair,
+  .serie-block--full,
+  .serie-block--portrait {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .serie-hero__media .serie-photo,
+  .serie-hero__media .serie-photo img,
+  .serie-block .serie-photo,
+  .serie-block .serie-photo img {
+    border-radius: 0;
+  }
+
+  .serie-block--pair {
+    gap: var(--space-2xs);
+  }
+}
+
+@media (max-width: 40rem) {
+  .gallery-grid {
+    row-gap: var(--space-xl);
+  }
+
+  .gallery-grid .gallery-grid__item:not(.gallery-grid__item--muur) {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .gallery-grid .gallery-grid__item:not(.gallery-grid__item--muur) .work-tile__frame {
+    border-radius: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-grid .gallery-grid__item:not(.gallery-grid__item--muur) .work-tile__text {
+    padding-inline: var(--gutter);
+  }
+
+  .gallery-grid > .gallery-grid__item:first-child .work-tile__frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* "Lees meer" op de seriepagina's: dezelfde tekstlink als op de homepage. */
+.serie-shell .lees-meer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.serie-shell .lees-meer:hover {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+
+/* Geen inschuif-animaties meer op de vernieuwde pagina's: alles staat er meteen. */
+body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wall, .review, .contact-card) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+/* Mobiel: alles wat je aantikt is minstens 44 pixels hoog, kleine tekst minstens 14 pixels. */
+@media (max-width: 60rem) {
+  .site-nav__brand,
+  .v2 .text-link,
+  .gallery-close__text .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .intro__photo figcaption a {
+    display: inline-block;
+    padding-block: var(--space-sm);
+  }
+
+  .button,
+  .faq__knop,
+  .serie-cta .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .slider-dots .slider-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .shoot-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .blog-author,
+  .shoot-note,
+  .shoot-footer,
+  .shoot-footer a,
+  .serie-recensie figcaption,
+  .serie-note figcaption {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Foto op volledig scherm ligt altijd boven de vaste kopbalk. */
+.lightbox {
+  z-index: var(--z-modal);
+}
+
+/* Onderaan de calculator: alleen de maillink, de naam staat al in de footer. */
+.shoot-footer > span {
+  display: none;
+}
+
+/* Naam onder een review: gewone letter, geen hoofdletters. */
+.serie-recensie :is(figcaption, cite, footer, p:last-child) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Ingeklapte "Lees meer"-tekst neemt geen extra ruimte in boven de knop. */
+.about__text .home-meer:not(.is-open) {
+  margin-top: calc(-1 * var(--space-lg));
 }

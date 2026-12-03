@@ -47,9 +47,11 @@
   <link rel="preload" as="image" href="/assets/images/opt/festival-01-1440.webp" imagesrcset="/assets/images/opt/festival-01-720.webp 720w, /assets/images/opt/festival-01-960.webp 960w, /assets/images/opt/festival-01-1440.webp 1440w, /assets/images/opt/festival-01-2000.webp 2000w" imagesizes="(max-width: 960px) 92vw, 52vw" fetchpriority="high">
 </head>
 <body class="home-page v2">
-  <header class="site-nav">
+  <header class="site-nav" data-site-nav>
     <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
       <a class="site-nav__brand" href="/" aria-current="page">van Son fotografie</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span data-menu-label>Menu</span></button>
+      <div class="site-nav__menu" id="site-menu">
       <ul class="site-nav__links">
         <li><a href="#commercial">Opdrachten</a></li>
         <li><a href="#about">Over mij</a></li>
@@ -59,8 +61,10 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
+    </div>
     </nav>
   </header>
+  <script src="/nav.js"></script>
 
   <aside class="sun-nav" data-sun-nav aria-label="Snelle sectienavigatie">
     <button class="sun-nav__button" type="button" aria-expanded="false" aria-controls="sun-nav-menu">
@@ -171,7 +175,7 @@
       <div class="container about__grid">
         <div class="about__photo">
           <figure class="photo-card about-photo-card">
-          <img alt="Portret van Gijs van van Son fotografie, lachend in de zon met palmbomen op de achtergrond" src="/assets/images/opt/dsc03243overmijv2-960.webp" srcset="/assets/images/opt/dsc03243overmijv2-480.webp 480w, /assets/images/opt/dsc03243overmijv2-720.webp 720w, /assets/images/opt/dsc03243overmijv2-960.webp 960w, /assets/images/opt/dsc03243overmijv2-1168.webp 1168w" sizes="(max-width: 920px) 92vw, 48rem" width="1168" height="935" loading="lazy" decoding="async" data-full="/assets/images/opt/dsc03243overmijv2-1168.webp">
+          <img alt="Portret van Gijs van Son, lachend in de zon met palmbomen op de achtergrond" src="/assets/images/opt/dsc03243overmij-960.webp" srcset="/assets/images/opt/dsc03243overmij-480.webp 480w, /assets/images/opt/dsc03243overmij-720.webp 720w, /assets/images/opt/dsc03243overmij-960.webp 960w, /assets/images/opt/dsc03243overmij-1168.webp 1168w" sizes="(max-width: 960px) 100vw, 36rem" width="1168" height="1752" loading="lazy" decoding="async" data-full="/assets/images/opt/dsc03243overmij-1168.webp">
         </figure>
         </div>
         <div class="about__text">
