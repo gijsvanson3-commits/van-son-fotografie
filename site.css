@@ -2420,3 +2420,27 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
   }
 }
 
+
+/* ---------- Galerij: korte omschrijving per serie ----------
+   Op telefoons klein onder de titel; op de computer verschijnt hij bij hover (zie hieronder). */
+.work-tile__bijschrift {
+  display: block;
+  max-width: 46ch;
+  margin-top: var(--space-xs);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js-hover .work-tile__bijschrift {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+
+  .js-hover .work-tile:is(:hover, :focus-visible) .work-tile__bijschrift {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -195,14 +195,15 @@ function miniMuur(serie) {
 }
 
 // Eén serie als foto met titel en één regel eronder (homepage en galerij).
-function workTile(serie, { sizes, eager = false, meta, heading = 'span' }) {
+function workTile(serie, { sizes, eager = false, meta, heading = 'span', bijschrift = '' }) {
   return `<a class="work-tile" href="/galerij/${esc(serie.slug)}">
             <span class="work-tile__frame${serie.thema === 'muur' ? ' serie-card__media--muur' : ''}">
               ${serie.thema === 'muur' ? miniMuur(serie) : serie.coverPhoto ? img(serie.coverPhoto, { sizes, eager }) : ''}
             </span>
             <div class="work-tile__text">
               <${heading} class="work-tile__title">${esc(serie.titel)}</${heading}>
-              <span class="work-tile__meta">${esc(meta)}</span>
+              <span class="work-tile__meta">${esc(meta)}</span>${bijschrift ? `
+              <span class="work-tile__bijschrift">${esc(bijschrift)}</span>` : ''}
             </div>
           </a>`;
 }
@@ -217,6 +218,8 @@ const cards = series
             eager: index < 3,
             meta: `${label}, ${count} foto's`,
             heading: 'h2',
+            // Korte omschrijving: in de HTML voor Google, op de computer zichtbaar bij hover.
+            bijschrift: serie.bijschrift,
           })}
         </div>`;
   })
