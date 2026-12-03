@@ -17,3 +17,6 @@ api/config.local.php
 # Lokale hulpscripts
 tools/node_modules/
 tools/package-lock.json
+
+# Hallmark-rapporten en screenshots (lokaal)
+.hallmark/

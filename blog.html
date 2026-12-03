@@ -23,21 +23,23 @@
   >
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="/figma-theme.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site.css">
   <script src="blog.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <nav class="topbar">
-      <span class="topbar__title" aria-hidden="true">Blogs</span>
-      <div class="topbar__group">
-        <a href="/#about">Over mij</a>
-        <a href="/#commercial">Opdrachten</a>
-        <a href="/#art">Kunst</a>
-        <a href="/galerij">Galerij</a>
-        <a href="/blogs">Blogs</a>
-        <a href="/fotoshoot">Prijscalculator</a>
-      </div>
-      <a class="topbar__contact" href="/#contact">Contact</a>
+  <header class="site-nav">
+    <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
+      <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <ul class="site-nav__links">
+        <li><a href="/#commercial">Opdrachten</a></li>
+        <li><a href="/#about">Over mij</a></li>
+        <li><a href="/#art">Kunst</a></li>
+        <li><a href="/galerij">Galerij</a></li>
+        <li><a href="/blogs" aria-current="page">Blogs</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
     </nav>
   </header>
 
@@ -95,14 +97,17 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <span class="site-footer__brand">van Son fotografie</span>
-      <nav class="site-footer__links" aria-label="Contact">
-        <a href="mailto:info@vansonfotografie.nl">Mail</a>
-        <a href="https://www.instagram.com/van_son_fotografie/">Instagram</a>
-        <a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a>
-      </nav>
+  <footer class="site-foot">
+    <div class="container">
+      <span class="site-foot__mark">van Son fotografie</span>
+      <div class="site-foot__row">
+        <ul class="site-foot__links" aria-label="Contact">
+          <li><a href="mailto:info@vansonfotografie.nl">Mail</a></li>
+          <li><a href="https://www.instagram.com/van_son_fotografie/">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a></li>
+        </ul>
+        <p class="site-foot__note">Fotograaf uit Leiden, door heel Nederland.</p>
+      </div>
     </div>
   </footer>
 </body>

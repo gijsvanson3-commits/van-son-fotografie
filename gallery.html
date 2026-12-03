@@ -25,164 +25,143 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/galerij.css">
   <link rel="stylesheet" href="/figma-theme.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site.css">
   <script src="/gallery.js" defer></script>
 </head>
-<body class="galerij-page">
-  <header class="hero">
-    <nav class="topbar" aria-label="Hoofdnavigatie">
-      <span class="topbar__title" aria-hidden="true">Galerij</span>
-      <div class="topbar__group">
-        <a href="/#about">Over mij</a>
-        <a href="/#commercial">Opdrachten</a>
-        <a href="/#art">Kunst</a>
-        <a href="/galerij" aria-current="page">Galerij</a>
-        <a href="/blogs">Blogs</a>
-        <a href="/fotoshoot">Prijscalculator</a>
-      </div>
-      <a class="topbar__contact" href="/#contact">Contact</a>
+<body class="galerij-page v2">
+  <header class="site-nav">
+    <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
+      <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <ul class="site-nav__links">
+        <li><a href="/#commercial">Opdrachten</a></li>
+        <li><a href="/#about">Over mij</a></li>
+        <li><a href="/#art">Kunst</a></li>
+        <li><a href="/galerij" aria-current="page">Galerij</a></li>
+        <li><a href="/blogs">Blogs</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
     </nav>
   </header>
 
-  <main class="page-shell galerij-shell">
-    <section class="galerij-intro">
-      <h1 class="galerij-title visually-hidden">Portfolio: evenementen, bruiloften en portretten</h1>
-      <div class="gallery-filterbar" role="group" aria-label="Filter series op categorie">
+  <main>
+    <section class="gallery-head" aria-labelledby="galerij-title">
+      <div class="container">
+        <div class="gallery-head__grid">
+          <h1 id="galerij-title">Portfolio: evenementen, bruiloften en portretten</h1>
+          <p class="lead">Elke serie is een echte opdracht met een eigen verhaal: van een 21 diner in de tuin tot sfeerbeelden aan het strand van Scheveningen.</p>
+        </div>
+        <div class="gallery-filterbar" role="group" aria-label="Filter series op categorie">
           <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">Alles</button>
           <button class="gallery-filter" type="button" data-filter="21-diner" aria-pressed="false">21 diner</button>
           <button class="gallery-filter" type="button" data-filter="trouwen" aria-pressed="false">Trouwen</button>
           <button class="gallery-filter" type="button" data-filter="evenementen" aria-pressed="false">Evenementen / festivals</button>
           <button class="gallery-filter" type="button" data-filter="portretten" aria-pressed="false">Portretten</button>
           <button class="gallery-filter" type="button" data-filter="kunst" aria-pressed="false">Kunst</button>
+        </div>
       </div>
     </section>
 
-    <section aria-label="Series">
-      <div class="serie-grid" role="list">
-        <div class="serie-card" role="listitem" data-serie-card data-category="21-diner">
-          <a class="serie-card__link" href="/galerij/21-diner-zomeravond">
-            <figure class="serie-card__media">
-              <img src="/assets/images/opt/21-diner-3-960.webp" srcset="/assets/images/opt/21-diner-3-480.webp 480w, /assets/images/opt/21-diner-3-720.webp 720w, /assets/images/opt/21-diner-3-960.webp 960w, /assets/images/opt/21-diner-3-1440.webp 1440w, /assets/images/opt/21-diner-3-2048.webp 2048w" sizes="(max-width: 920px) 92vw, 55rem" width="2048" height="3072" alt="Champagne wordt ingeschonken tijdens een 21 diner" loading="eager" fetchpriority="high" decoding="async">
-              <span class="serie-card__label">21 diner</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">21-diner</h2>
-              <p class="serie-card__context">Een zomerse 21 diner in de tuin, met speeches, wijn en stralend weer.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">6 foto's</span>
-              </div>
+    <section class="gallery-grid-section" aria-label="Series">
+      <div class="container">
+        <div class="gallery-grid" role="list">
+        <div class="gallery-grid__item" role="listitem" data-serie-card data-category="21-diner">
+          <a class="work-tile" href="/galerij/21-diner-zomeravond">
+            <span class="work-tile__frame">
+              <img src="/assets/images/opt/21-diner-3-960.webp" srcset="/assets/images/opt/21-diner-3-480.webp 480w, /assets/images/opt/21-diner-3-720.webp 720w, /assets/images/opt/21-diner-3-960.webp 960w, /assets/images/opt/21-diner-3-1440.webp 1440w, /assets/images/opt/21-diner-3-2048.webp 2048w" sizes="(max-width: 960px) 92vw, 56rem" width="2048" height="3072" alt="Champagne wordt ingeschonken tijdens een 21 diner" loading="eager" fetchpriority="high" decoding="async">
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">21-diner</h2>
+              <span class="work-tile__meta">21 diner, 6 foto&#39;s</span>
             </div>
           </a>
         </div>
-        <div class="serie-card" role="listitem" data-serie-card data-category="evenementen">
-          <a class="serie-card__link" href="/galerij/festival">
-            <figure class="serie-card__media">
-              <img src="/assets/images/opt/festival-02-960.webp" srcset="/assets/images/opt/festival-02-480.webp 480w, /assets/images/opt/festival-02-720.webp 720w, /assets/images/opt/festival-02-960.webp 960w, /assets/images/opt/festival-02-1333.webp 1333w" sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 28rem" width="1333" height="2000" alt="Lachend stel met zonnebril in het haar poseert samen tussen het festivalpubliek" loading="eager" fetchpriority="high" decoding="async">
-              <span class="serie-card__label">Evenementen / festivals</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">Gestrand</h2>
-              <p class="serie-card__context">Sfeerbeelden van house en techno aan het strand van Scheveningen.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">5 foto's</span>
-              </div>
+        <div class="gallery-grid__item" role="listitem" data-serie-card data-category="evenementen">
+          <a class="work-tile" href="/galerij/festival">
+            <span class="work-tile__frame">
+              <img src="/assets/images/opt/festival-02-960.webp" srcset="/assets/images/opt/festival-02-480.webp 480w, /assets/images/opt/festival-02-720.webp 720w, /assets/images/opt/festival-02-960.webp 960w, /assets/images/opt/festival-02-1333.webp 1333w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 27rem" width="1333" height="2000" alt="Lachend stel met zonnebril in het haar poseert samen tussen het festivalpubliek" loading="eager" fetchpriority="high" decoding="async">
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">Gestrand</h2>
+              <span class="work-tile__meta">Evenementen / festivals, 5 foto&#39;s</span>
             </div>
           </a>
         </div>
-        <div class="serie-card" role="listitem" data-serie-card data-category="portretten">
-          <a class="serie-card__link" href="/galerij/linkedin">
-            <figure class="serie-card__media">
-              <img src="/assets/images/opt/linkedin-01-960.webp" srcset="/assets/images/opt/linkedin-01-480.webp 480w, /assets/images/opt/linkedin-01-720.webp 720w, /assets/images/opt/linkedin-01-960.webp 960w, /assets/images/opt/linkedin-01-1333.webp 1333w" sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 28rem" width="1333" height="2000" alt="Lachende man met ronde gouden bril en mintgroen gestreept overhemd in een Leidse steeg" loading="eager" fetchpriority="high" decoding="async">
-              <span class="serie-card__label">Portretten</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">Zakelijk portret</h2>
-              <p class="serie-card__context">Zakelijke portretten voor LinkedIn, ook gebruikt in de Volkskrant.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">4 foto's</span>
-              </div>
+        <div class="gallery-grid__item" role="listitem" data-serie-card data-category="portretten">
+          <a class="work-tile" href="/galerij/linkedin">
+            <span class="work-tile__frame">
+              <img src="/assets/images/opt/linkedin-01-960.webp" srcset="/assets/images/opt/linkedin-01-480.webp 480w, /assets/images/opt/linkedin-01-720.webp 720w, /assets/images/opt/linkedin-01-960.webp 960w, /assets/images/opt/linkedin-01-1333.webp 1333w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 27rem" width="1333" height="2000" alt="Lachende man met ronde gouden bril en mintgroen gestreept overhemd in een Leidse steeg" loading="eager" fetchpriority="high" decoding="async">
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">Zakelijk portret</h2>
+              <span class="work-tile__meta">Portretten, 4 foto&#39;s</span>
             </div>
           </a>
         </div>
-        <div class="serie-card" role="listitem" data-serie-card data-category="trouwen">
-          <a class="serie-card__link" href="/galerij/trouwen">
-            <figure class="serie-card__media">
-              <img src="/assets/images/opt/trouwen-01-960.webp" srcset="/assets/images/opt/trouwen-01-480.webp 480w, /assets/images/opt/trouwen-01-720.webp 720w, /assets/images/opt/trouwen-01-960.webp 960w, /assets/images/opt/trouwen-01-1441.webp 1441w" sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 28rem" width="1441" height="2000" alt="Lachende bruid in kanten jurk en bruidegom in wit colbert met gele vlinderdas tussen hun gasten" loading="lazy" decoding="async">
-              <span class="serie-card__label">Trouwen</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">Trouwen</h2>
-              <p class="serie-card__context">Het bruiloftsfeest bij Paarl in Sassenheim, met een zonsondergang als afsluiter.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">3 foto's</span>
-              </div>
+        <div class="gallery-grid__item" role="listitem" data-serie-card data-category="trouwen">
+          <a class="work-tile" href="/galerij/trouwen">
+            <span class="work-tile__frame">
+              <img src="/assets/images/opt/trouwen-01-960.webp" srcset="/assets/images/opt/trouwen-01-480.webp 480w, /assets/images/opt/trouwen-01-720.webp 720w, /assets/images/opt/trouwen-01-960.webp 960w, /assets/images/opt/trouwen-01-1441.webp 1441w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 27rem" width="1441" height="2000" alt="Lachende bruid in kanten jurk en bruidegom in wit colbert met gele vlinderdas tussen hun gasten" loading="lazy" decoding="async">
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">Trouwen</h2>
+              <span class="work-tile__meta">Trouwen, 3 foto&#39;s</span>
             </div>
           </a>
         </div>
-        <div class="serie-card" role="listitem" data-serie-card data-category="portretten">
-          <a class="serie-card__link" href="/galerij/dj-hidn">
-            <figure class="serie-card__media">
-              <img src="/assets/images/opt/dj-hidn-03-960.webp" srcset="/assets/images/opt/dj-hidn-03-480.webp 480w, /assets/images/opt/dj-hidn-03-720.webp 720w, /assets/images/opt/dj-hidn-03-960.webp 960w, /assets/images/opt/dj-hidn-03-1333.webp 1333w" sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 37rem" width="1333" height="2000" alt="Jongeman met krullen kijkt omhoog op een balkon boven groene weilanden en een rivier" loading="lazy" decoding="async">
-              <span class="serie-card__label">Portretten</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">DJ Hidn.</h2>
-              <p class="serie-card__context">Promofoto&#39;s voor een DJ, geschoten in de polder bij Leiden.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">4 foto's</span>
-              </div>
+        <div class="gallery-grid__item" role="listitem" data-serie-card data-category="portretten">
+          <a class="work-tile" href="/galerij/dj-hidn">
+            <span class="work-tile__frame">
+              <img src="/assets/images/opt/dj-hidn-03-960.webp" srcset="/assets/images/opt/dj-hidn-03-480.webp 480w, /assets/images/opt/dj-hidn-03-720.webp 720w, /assets/images/opt/dj-hidn-03-960.webp 960w, /assets/images/opt/dj-hidn-03-1333.webp 1333w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 27rem" width="1333" height="2000" alt="Jongeman met krullen kijkt omhoog op een balkon boven groene weilanden en een rivier" loading="lazy" decoding="async">
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">DJ Hidn.</h2>
+              <span class="work-tile__meta">Portretten, 4 foto&#39;s</span>
             </div>
           </a>
         </div>
-        <div class="serie-card" role="listitem" data-serie-card data-category="kunst">
-          <a class="serie-card__link" href="/galerij/vrij-werk">
-            <figure class="serie-card__media serie-card__media--muur">
+        <div class="gallery-grid__item gallery-grid__item--muur" role="listitem" data-serie-card data-category="kunst">
+          <a class="work-tile" href="/galerij/vrij-werk">
+            <span class="work-tile__frame serie-card__media--muur">
               <span class="kunst-mini" aria-hidden="true"><span class="kunst-piece kunst-piece--panorama"><svg class="kunst-hanger" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 40 L50 4 L96 40" /></svg><span class="kunst-frame"><span class="kunst-frame__mat"><img src="/assets/images/opt/kunstfotografie-960.webp" srcset="/assets/images/opt/kunstfotografie-480.webp 480w, /assets/images/opt/kunstfotografie-720.webp 720w, /assets/images/opt/kunstfotografie-960.webp 960w, /assets/images/opt/kunstfotografie-1440.webp 1440w, /assets/images/opt/kunstfotografie-2048.webp 2048w" sizes="16rem" width="2048" height="1033" alt="" loading="lazy" decoding="async"></span></span><span class="kunst-plaque"></span></span><span class="kunst-piece kunst-piece--portrait"><svg class="kunst-hanger" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 40 L50 4 L96 40" /></svg><span class="kunst-frame"><span class="kunst-frame__mat"><img src="/assets/images/opt/dsc-0581art1-720.webp" srcset="/assets/images/opt/dsc-0581art1-480.webp 480w, /assets/images/opt/dsc-0581art1-720.webp 720w, /assets/images/opt/dsc-0581art1-1000.webp 1000w" sizes="16rem" width="1000" height="1504" alt="" loading="lazy" decoding="async"></span></span><span class="kunst-plaque"></span></span><span class="kunst-piece kunst-piece--landscape"><svg class="kunst-hanger" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 40 L50 4 L96 40" /></svg><span class="kunst-frame"><span class="kunst-frame__mat"><img src="/assets/images/opt/dsc03625art3-960.webp" srcset="/assets/images/opt/dsc03625art3-480.webp 480w, /assets/images/opt/dsc03625art3-720.webp 720w, /assets/images/opt/dsc03625art3-960.webp 960w, /assets/images/opt/dsc03625art3-1440.webp 1440w, /assets/images/opt/dsc03625art3-1752.webp 1752w" sizes="16rem" width="1752" height="1168" alt="" loading="lazy" decoding="async"></span></span><span class="kunst-plaque"></span></span><span class="kunst-piece kunst-piece--portrait"><svg class="kunst-hanger" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 40 L50 4 L96 40" /></svg><span class="kunst-frame"><span class="kunst-frame__mat"><img src="/assets/images/opt/dsc07744art4-960.webp" srcset="/assets/images/opt/dsc07744art4-480.webp 480w, /assets/images/opt/dsc07744art4-720.webp 720w, /assets/images/opt/dsc07744art4-960.webp 960w, /assets/images/opt/dsc07744art4-1168.webp 1168w" sizes="16rem" width="1168" height="1752" alt="" loading="lazy" decoding="async"></span></span><span class="kunst-plaque"></span></span></span>
-              <span class="serie-card__label">Kunst</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">Vrij werk</h2>
-              <p class="serie-card__context">Licht, vorm en toeval: fotografie zonder opdracht.</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">5 foto's</span>
-              </div>
+            </span>
+            <div class="work-tile__text">
+              <h2 class="work-tile__title">Vrij werk</h2>
+              <span class="work-tile__meta">Kunst, 5 foto&#39;s</span>
             </div>
           </a>
         </div>
+        </div>
+        <p class="galerij-empty" data-gallery-empty hidden>Er staan nog geen series in deze categorie.</p>
       </div>
-      <p class="galerij-empty" data-gallery-empty hidden>Er staan nog geen series in deze categorie.</p>
     </section>
 
-    <section class="gallery-cta">
-      <div class="contact-card">
-        <h2 class="panel-title">Zie je iets wat je aanspreekt?</h2>
-        <p>
-          Hier vind je een selectie van mijn werk. Elke serie is een echte opdracht, met een eigen verhaal:
-          van een 21 diner in de tuin tot sfeerbeelden aan het strand van Scheveningen. Wat ze gemeen hebben?
-          Kleur, spontaniteit en mensen die zichzelf zijn.
-        </p>
-        <p>Stel je fotoshoot samen en ontvang direct een prijsindicatie.</p>
-        <div class="contact-actions">
-          <a class="button button-primary" href="/fotoshoot">Stel jouw fotoshoot samen</a>
-          <a class="button button-secondary" href="/#contact">Neem contact op</a>
+    <section class="gallery-close" aria-labelledby="galerij-close-title">
+      <div class="container gallery-close__grid">
+        <div class="gallery-close__text">
+          <h2 id="galerij-close-title">Zie je iets wat je aanspreekt?</h2>
+          <p class="lead">Wat de series gemeen hebben: kleur, spontaniteit en mensen die zichzelf zijn.</p>
+        </div>
+        <div class="gallery-close__text">
+          <a class="btn" href="/fotoshoot">Stel jouw fotoshoot samen</a>
+          <a class="text-link" href="/#contact">Of neem contact op</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <span class="site-footer__brand">van Son fotografie</span>
-      <nav class="site-footer__links" aria-label="Contact">
-        <a href="mailto:info@vansonfotografie.nl">Mail</a>
-        <a href="https://www.instagram.com/van_son_fotografie/">Instagram</a>
-        <a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a>
-      </nav>
+  <footer class="site-foot">
+    <div class="container">
+      <span class="site-foot__mark">van Son fotografie</span>
+      <div class="site-foot__row">
+        <ul class="site-foot__links" aria-label="Contact">
+          <li><a href="mailto:info@vansonfotografie.nl">Mail</a></li>
+          <li><a href="https://www.instagram.com/van_son_fotografie/">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a></li>
+        </ul>
+        <p class="site-foot__note">Fotograaf uit Leiden, door heel Nederland.</p>
+      </div>
     </div>
   </footer>
 </body>

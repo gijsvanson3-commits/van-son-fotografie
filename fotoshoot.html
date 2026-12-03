@@ -21,23 +21,25 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fotoshoot.css">
   <link rel="stylesheet" href="/figma-theme.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site.css">
   <script type="module" src="fotoshoot.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Voor welke shoots kan ik je boeken?","acceptedAnswer":{"@type":"Answer","text":"Voor evenementen en festivals, 21 diners, verjaardagen, bruiloften, zakelijke portretten en artist shoots. Twijfel je of jouw idee erbij past? Vraag het gerust."}},{"@type":"Question","name":"Is de prijs in de calculator definitief?","acceptedAnswer":{"@type":"Answer","text":"Het is een indicatie. Na je aanvraag ontvang je een offerte op maat."}},{"@type":"Question","name":"Hoe snel moet ik boeken?","acceptedAnswer":{"@type":"Answer","text":"Hoe eerder, hoe beter, zeker in de zomer. Dan zijn 21 diners en feesten het drukst."}},{"@type":"Question","name":"Kun je ook op korte termijn?","acceptedAnswer":{"@type":"Answer","text":"Neem gerust contact op, dan kijk ik wat er mogelijk is."}},{"@type":"Question","name":"Wat als het regent?","acceptedAnswer":{"@type":"Answer","text":"Bij een buitenshoot kijken we samen naar een alternatief: bijvoorbeeld een mooie plek binnen."}}]}</script>
 </head>
 <body class="shoot-page">
   <a class="shoot-skip" href="#fotoshoot">Direct naar de fotoshootconfigurator</a>
-  <header class="hero">
-    <nav class="topbar" aria-label="Hoofdnavigatie">
-      <span class="topbar__title" aria-hidden="true">Fotoshoot</span>
-      <div class="topbar__group">
-        <a href="/#about">Over mij</a>
-        <a href="/#commercial">Opdrachten</a>
-        <a href="/#art">Kunst</a>
-        <a href="/galerij">Galerij</a>
-        <a href="/blogs">Blogs</a>
-        <a href="/fotoshoot" aria-current="page">Prijscalculator</a>
-      </div>
-      <a class="topbar__contact" href="/#contact">Contact</a>
+  <header class="site-nav">
+    <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
+      <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <ul class="site-nav__links">
+        <li><a href="/#commercial">Opdrachten</a></li>
+        <li><a href="/#about">Over mij</a></li>
+        <li><a href="/#art">Kunst</a></li>
+        <li><a href="/galerij">Galerij</a></li>
+        <li><a href="/blogs">Blogs</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn site-nav__action" href="/fotoshoot" aria-current="page">Prijscalculator</a>
     </nav>
   </header>
   <main class="page-shell shoot-shell" id="fotoshoot">
@@ -159,14 +161,17 @@
     <footer class="shoot-footer"><span>van Son fotografie</span><a href="mailto:info@vansonfotografie.nl">Liever even overleggen? Mail mij ↗</a></footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <span class="site-footer__brand">van Son fotografie</span>
-      <nav class="site-footer__links" aria-label="Contact">
-        <a href="mailto:info@vansonfotografie.nl">Mail</a>
-        <a href="https://www.instagram.com/van_son_fotografie/">Instagram</a>
-        <a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a>
-      </nav>
+  <footer class="site-foot">
+    <div class="container">
+      <span class="site-foot__mark">van Son fotografie</span>
+      <div class="site-foot__row">
+        <ul class="site-foot__links" aria-label="Contact">
+          <li><a href="mailto:info@vansonfotografie.nl">Mail</a></li>
+          <li><a href="https://www.instagram.com/van_son_fotografie/">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a></li>
+        </ul>
+        <p class="site-foot__note">Fotograaf uit Leiden, door heel Nederland.</p>
+      </div>
     </div>
   </footer>
 </body>

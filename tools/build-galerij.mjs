@@ -23,14 +23,17 @@ const esc = (value) =>
 const rich = (value) =>
   esc(value).replace(/\[([^\]]+)\]\(((?:\/|mailto:)[^)\s]*)\)/g, (_, label, href) => `<a href="${href}">${label}</a>`);
 
-const footer = `  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <span class="site-footer__brand">van Son fotografie</span>
-      <nav class="site-footer__links" aria-label="Contact">
-        <a href="mailto:info@vansonfotografie.nl">Mail</a>
-        <a href="https://www.instagram.com/van_son_fotografie/">Instagram</a>
-        <a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a>
-      </nav>
+const footer = `  <footer class="site-foot">
+    <div class="container">
+      <span class="site-foot__mark">van Son fotografie</span>
+      <div class="site-foot__row">
+        <ul class="site-foot__links" aria-label="Contact">
+          <li><a href="mailto:info@vansonfotografie.nl">Mail</a></li>
+          <li><a href="https://www.instagram.com/van_son_fotografie/">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/gijs-van-son-98b421199/">LinkedIn</a></li>
+        </ul>
+        <p class="site-foot__note">Fotograaf uit Leiden, door heel Nederland.</p>
+      </div>
     </div>
   </footer>`;
 
@@ -83,19 +86,19 @@ function img(p, { sizes, eager = false }) {
 }
 
 function nav(current) {
-  const link = (href, label, isCurrent) => `<a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `  <header class="hero">
-    <nav class="topbar" aria-label="Hoofdnavigatie">
-      <span class="topbar__title" aria-hidden="true">Galerij</span>
-      <div class="topbar__group">
-        ${link('/#about', 'Over mij')}
+  const link = (href, label, isCurrent) => `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a></li>`;
+  return `  <header class="site-nav">
+    <nav class="container site-nav__inner" aria-label="Hoofdnavigatie">
+      <a class="site-nav__brand" href="/">van Son fotografie</a>
+      <ul class="site-nav__links">
         ${link('/#commercial', 'Opdrachten')}
+        ${link('/#about', 'Over mij')}
         ${link('/#art', 'Kunst')}
         ${link('/galerij', 'Galerij', current === 'galerij')}
         ${link('/blogs', 'Blogs')}
-        ${link('/fotoshoot', 'Prijscalculator')}
-      </div>
-      <a class="topbar__contact" href="/#contact">Contact</a>
+        ${link('/#contact', 'Contact')}
+      </ul>
+      <a class="btn site-nav__action" href="/fotoshoot">Prijscalculator</a>
     </nav>
   </header>`;
 }
@@ -128,6 +131,8 @@ function head({ title, description, url, image, extraScript = '' }) {
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/galerij.css">
   <link rel="stylesheet" href="/figma-theme.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/site.css">
 ${extraScript}</head>`;
 }
 
@@ -156,14 +161,6 @@ for (const serie of series) {
   if (!data.categorieen[serie.categorie]) problems.push(`Serie "${serie.slug}" heeft onbekende categorie "${serie.categorie}"`);
 }
 
-// Breedte van de omslagfoto per plek in het mozaïek (zie .serie-grid in figma-theme.css):
-// elke 1e van 5 is de grote kaart, elke 5e is half zo breed, de rest smal maar hoog.
-// Ruim genomen, omdat de foto de kaart vult (object-fit: cover) en dus ook op hoogte kan schalen.
-function cardSizes(index) {
-  if (index % 5 === 0) return '(max-width: 920px) 92vw, 55rem';
-  if (index % 5 === 4) return '(max-width: 560px) 92vw, (max-width: 920px) 46vw, 37rem';
-  return '(max-width: 560px) 92vw, (max-width: 920px) 46vw, 28rem';
-}
 
 // Kunstserie in de galerij: geen losse omslagfoto, maar een kleine muur met de eerste vier lijsten.
 // Alles is decoratie binnen de kaartlink, dus geen eigen links en lege alt-teksten.
@@ -182,25 +179,30 @@ function miniMuur(serie) {
   return `<span class="kunst-mini" aria-hidden="true">${pieces}</span>`;
 }
 
+// Eén serie als foto met titel en één regel eronder (homepage en galerij).
+function workTile(serie, { sizes, eager = false, meta, heading = 'span' }) {
+  return `<a class="work-tile" href="/galerij/${esc(serie.slug)}">
+            <span class="work-tile__frame${serie.thema === 'muur' ? ' serie-card__media--muur' : ''}">
+              ${serie.thema === 'muur' ? miniMuur(serie) : serie.coverPhoto ? img(serie.coverPhoto, { sizes, eager }) : ''}
+            </span>
+            <div class="work-tile__text">
+              <${heading} class="work-tile__title">${esc(serie.titel)}</${heading}>
+              <span class="work-tile__meta">${esc(meta)}</span>
+            </div>
+          </a>`;
+}
+
 const cards = series
   .map((serie, index) => {
     const label = data.categorieen[serie.categorie];
     const count = serie.layout.flat().filter((block) => typeof block === 'string' || typeof block?.breed === 'string').length;
-    return `        <div class="serie-card" role="listitem" data-serie-card data-category="${esc(serie.categorie)}">
-          <a class="serie-card__link" href="/galerij/${esc(serie.slug)}">
-            <figure class="serie-card__media${serie.thema === 'muur' ? ' serie-card__media--muur' : ''}">
-              ${serie.thema === 'muur' ? miniMuur(serie) : serie.coverPhoto ? img(serie.coverPhoto, { sizes: cardSizes(index), eager: index < 3 }) : ''}
-              <span class="serie-card__label">${esc(label)}</span>
-            </figure>
-            <div class="serie-card__body">
-              <h2 class="serie-card__title">${esc(serie.titel)}</h2>
-              <p class="serie-card__context">${esc(serie.bijschrift ?? serie.context)}</p>
-              <div class="serie-card__footer">
-                <span class="serie-card__cta">Bekijk serie <span class="serie-card__arrow" aria-hidden="true">&rarr;</span></span>
-                <span class="serie-card__count">${count} foto's</span>
-              </div>
-            </div>
-          </a>
+    return `        <div class="gallery-grid__item${serie.thema === 'muur' ? ' gallery-grid__item--muur' : ''}" role="listitem" data-serie-card data-category="${esc(serie.categorie)}">
+          ${workTile(serie, {
+            sizes: index === 0 ? '(max-width: 960px) 92vw, 56rem' : '(max-width: 640px) 92vw, (max-width: 960px) 46vw, 27rem',
+            eager: index < 3,
+            meta: `${label}, ${count} foto's`,
+            heading: 'h2',
+          })}
         </div>`;
   })
   .join('\n');
@@ -219,36 +221,40 @@ const overview = `${head({
   image: series[0].coverPhoto?.og || '',
   extraScript: '  <script src="/gallery.js" defer></script>\n',
 })}
-<body class="galerij-page">
+<body class="galerij-page v2">
 ${nav('galerij')}
 
-  <main class="page-shell galerij-shell">
-    <section class="galerij-intro">
-      <h1 class="galerij-title visually-hidden">Portfolio: evenementen, bruiloften en portretten</h1>
-      <div class="gallery-filterbar" role="group" aria-label="Filter series op categorie">
+  <main>
+    <section class="gallery-head" aria-labelledby="galerij-title">
+      <div class="container">
+        <div class="gallery-head__grid">
+          <h1 id="galerij-title">Portfolio: evenementen, bruiloften en portretten</h1>
+          <p class="lead">Elke serie is een echte opdracht met een eigen verhaal: van een 21 diner in de tuin tot sfeerbeelden aan het strand van Scheveningen.</p>
+        </div>
+        <div class="gallery-filterbar" role="group" aria-label="Filter series op categorie">
           ${filters}
+        </div>
       </div>
     </section>
 
-    <section aria-label="Series">
-      <div class="serie-grid" role="list">
+    <section class="gallery-grid-section" aria-label="Series">
+      <div class="container">
+        <div class="gallery-grid" role="list">
 ${cards}
+        </div>
+        <p class="galerij-empty" data-gallery-empty hidden>Er staan nog geen series in deze categorie.</p>
       </div>
-      <p class="galerij-empty" data-gallery-empty hidden>Er staan nog geen series in deze categorie.</p>
     </section>
 
-    <section class="gallery-cta">
-      <div class="contact-card">
-        <h2 class="panel-title">Zie je iets wat je aanspreekt?</h2>
-        <p>
-          Hier vind je een selectie van mijn werk. Elke serie is een echte opdracht, met een eigen verhaal:
-          van een 21 diner in de tuin tot sfeerbeelden aan het strand van Scheveningen. Wat ze gemeen hebben?
-          Kleur, spontaniteit en mensen die zichzelf zijn.
-        </p>
-        <p>Stel je fotoshoot samen en ontvang direct een prijsindicatie.</p>
-        <div class="contact-actions">
-          <a class="button button-primary" href="/fotoshoot">Stel jouw fotoshoot samen</a>
-          <a class="button button-secondary" href="/#contact">Neem contact op</a>
+    <section class="gallery-close" aria-labelledby="galerij-close-title">
+      <div class="container gallery-close__grid">
+        <div class="gallery-close__text">
+          <h2 id="galerij-close-title">Zie je iets wat je aanspreekt?</h2>
+          <p class="lead">Wat de series gemeen hebben: kleur, spontaniteit en mensen die zichzelf zijn.</p>
+        </div>
+        <div class="gallery-close__text">
+          <a class="btn" href="/fotoshoot">Stel jouw fotoshoot samen</a>
+          <a class="text-link" href="/#contact">Of neem contact op</a>
         </div>
       </div>
     </section>
@@ -505,22 +511,23 @@ const opdrachtSeries = homeSlugs
   .filter(Boolean);
 const kunstSerie = series.find((serie) => serie.thema === 'muur');
 
-const homeWork = opdrachtSeries
-  .map((serie, index) => {
-    const label = data.categorieen[serie.categorie];
-    return `          <a class="home-work__item" href="/galerij/${esc(serie.slug)}">
-            <figure class="home-work__media">
-              ${serie.coverPhoto ? img(serie.coverPhoto, { sizes: '(max-width: 920px) 92vw, 34rem', eager: false }) : ''}
-              <span class="home-work__label">${esc(label)}</span>
-            </figure>
-            <span class="home-work__caption">
-              <span class="home-work__title">${esc(serie.titel)}</span>
-              <span class="home-work__context">${esc(serie.context)}</span>
-              <span class="home-work__cta">Bekijk serie <span aria-hidden="true">&rarr;</span></span>
-            </span>
-          </a>`;
-  })
-  .join('\n');
+// De series als een rij foto's; het laatste vak gaat naar de hele galerij.
+const homeWork = [
+  ...opdrachtSeries.map(
+    (serie) => `        <li class="work__item">
+          ${workTile(serie, { sizes: '(max-width: 640px) 78vw, 28rem', meta: serie.context, heading: 'h3' })}
+        </li>`
+  ),
+  `        <li class="work__item">
+          <a class="work-tile work-tile--more" href="/galerij">
+            <span class="work-tile__frame"><span class="work-tile__more">Alle ${series.length} series</span></span>
+            <div class="work-tile__text">
+              <h3 class="work-tile__title">Galerij</h3>
+              <span class="work-tile__meta">Ook festivals en vrij werk</span>
+            </div>
+          </a>
+        </li>`,
+].join('\n');
 
 const homeArt = kunstSerie
   ? kunstSerie.layout
