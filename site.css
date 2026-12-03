@@ -1395,3 +1395,1028 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
 .about__text .home-meer:not(.is-open) {
   margin-top: calc(-1 * var(--space-lg));
 }
+
+/* ==========================================================================
+   Eén stijl voor alle pagina's (december 2026)
+   De seriepagina's, blogs en de calculatorpagina hadden nog de oude oranje vlakken,
+   randen en kleine dikke letters. Hier krijgen ze dezelfde breedte, letters en rust
+   als de homepage. De calculator zelf (keuzes, prijzen, formulier) blijft ongemoeid.
+   ========================================================================== */
+
+/* Dezelfde paginabreedte als de kopbalk, zodat alles op één lijn begint. */
+.serie-shell,
+.blog-page-shell,
+.blog-article-shell,
+.shoot-shell {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter) var(--section-gap-s);
+  color: var(--color-ink);
+}
+
+/* Gewone lopende tekst: normaal gewicht, ruime regelafstand. */
+:is(.serie-shell, .blog-article-shell, .shoot-shell) :is(p, li) {
+  font-weight: 400;
+}
+
+/* Eén primaire knop: dezelfde oranje pil als op de homepage. */
+:is(.serie-shell, .blog-article-shell, .blog-page-shell) .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+:is(.serie-shell, .blog-article-shell, .blog-page-shell) .button-primary:hover {
+  background: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- Seriepagina ---------- */
+.serie-shell .serie-hero {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-xl) var(--space-3xl);
+  align-items: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.serie-shell .serie-hero__media {
+  aspect-ratio: 3 / 2;
+}
+
+.serie-shell .serie-photo,
+.serie-shell .serie-photo img {
+  border-radius: var(--radius-photo);
+  background: var(--color-paper-3);
+}
+
+.serie-shell .serie-hero__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding: 0;
+}
+
+/* De h1 (voor Google) als klein regeltje boven de grote naam van de serie. */
+.serie-shell .serie-hero__eyebrow {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+.serie-shell .serie-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.serie-shell .serie-hero__subtitle {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--text-lead);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.serie-shell .verhaal {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 60ch;
+}
+
+.serie-shell .verhaal--start {
+  margin-top: var(--space-xs);
+}
+
+.serie-shell .verhaal__kop {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-lg);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.serie-shell .verhaal p,
+.serie-shell .verhaal__vraag {
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.serie-shell .verhaal p + p {
+  margin-top: var(--space-sm);
+}
+
+/* De uitgeklapte rest van het verhaal staat onder de kop, in dezelfde kolom als de tekst erboven. */
+.serie-shell .verhaal--rest {
+  margin: 0 0 var(--space-2xl) auto;
+  width: min(100%, calc((100% - var(--space-3xl)) * 5 / 12));
+  max-width: none;
+}
+
+.serie-shell .verhaal--rest:not(.is-open):not([hidden="until-found"]) {
+  margin-bottom: 0;
+}
+
+.serie-shell .serie-story {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.serie-shell .serie-block--pair {
+  gap: var(--space-lg);
+}
+
+/* Tekstvak op de foto: rustig, in de gewone letter. */
+.serie-shell .serie-note {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 10px;
+  background: var(--color-paper);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.serie-shell .serie-note.serie-recensie blockquote p {
+  font-size: var(--text-md);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Afsluiter: dezelfde opbouw als de koppen op de homepage. */
+.serie-shell .serie-cta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  margin-top: var(--section-gap-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.serie-shell .serie-cta__lead {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.serie-shell .serie-cta__text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.serie-shell .serie-cta__text a {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.serie-shell .serie-cta .button-primary {
+  margin-top: var(--space-sm);
+}
+
+.serie-shell .serie-next {
+  margin-top: var(--section-gap-s);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+}
+
+.serie-shell .serie-next a {
+  color: var(--color-ink);
+  font-size: var(--text-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.serie-shell .serie-next a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 60rem) {
+  .serie-shell {
+    padding-top: 0;
+  }
+
+  .serie-shell .serie-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .serie-shell .serie-hero__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .serie-shell .verhaal--rest {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .serie-shell .serie-story,
+  .serie-shell .serie-block--pair {
+    gap: var(--space-2xs);
+  }
+
+  .serie-shell .serie-note {
+    margin-inline: var(--gutter);
+  }
+}
+
+/* ---------- Blogoverzicht: een rustig raster van foto's met de titel eronder ---------- */
+.blog-page-head {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.blog-page-shell .blog-list__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+  margin-top: 0;
+}
+
+.blog-page-shell .blog-wide {
+  position: static;
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.blog-page-shell .blog-wide__image,
+.blog-page-shell .blog-wide__trio {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-photo);
+  object-fit: cover;
+  background: var(--color-paper-3);
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.blog-page-shell .blog-wide__trio {
+  gap: 4px;
+  overflow: hidden;
+}
+
+.blog-page-shell .blog-wide:hover :is(.blog-wide__image, .blog-wide__trio) {
+  transform: scale(1.015);
+}
+
+.blog-page-shell .blog-wide__title {
+  position: static;
+  min-width: 0;
+  max-width: 24ch;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.blog-page-shell .blog-wide:hover .blog-wide__title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.blog-page-shell .blog-wide__panel {
+  position: static;
+  display: grid;
+  gap: var(--space-xs);
+  width: auto;
+  padding: 0;
+  background: none;
+  clip-path: none;
+}
+
+.blog-page-shell .blog-wide__intro {
+  display: -webkit-box;
+  max-width: 56ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+  opacity: 1;
+  transform: none;
+}
+
+.blog-page-shell .blog-wide__time {
+  position: static;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: left;
+  opacity: 1;
+}
+
+@media (max-width: 60rem) {
+  .blog-page-shell .blog-list__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 40rem) {
+  .blog-page-shell .blog-wide__image,
+  .blog-page-shell .blog-wide__trio {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+}
+
+/* ---------- Blogartikel: foto en kop bovenaan, daaronder één leesbare kolom ---------- */
+.blog-article-shell .blog-article-hero {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-xl) var(--space-3xl);
+  align-items: center;
+  margin: 0 0 var(--space-3xl);
+}
+
+.blog-article-shell .blog-article-cover .slider-frame {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-photo);
+  background: var(--color-paper-3);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.blog-article-shell .blog-article-cover .slider-slide {
+  inset: 0;
+}
+
+.blog-article-shell .blog-article-cover .slider-slide img,
+.blog-article-shell .blog-article-cover img {
+  border-radius: 0;
+}
+
+.blog-article-shell .blog-article-panel {
+  gap: var(--space-md);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-ink);
+}
+
+.blog-article-shell .blog-breadcrumb {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.blog-article-shell .blog-breadcrumb a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.blog-article-shell .blog-article-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+.blog-article-shell .blog-article-lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.blog-article-shell .blog-article-panel > p:not([class]) {
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.blog-article-shell .blog-article-meta {
+  gap: var(--space-xs) var(--space-lg);
+  margin-top: var(--space-xs);
+}
+
+.blog-article-shell .blog-tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.blog-article-shell .blog-author {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+/* De tekst in een middenkolom; foto's mogen over de volle rasterbreedte. */
+.blog-article-shell .blog-article-body {
+  display: block;
+  width: 100%;
+}
+
+.blog-article-shell .blog-article-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+}
+
+.blog-article-shell .blog-article-section > * {
+  grid-column: 2;
+}
+
+.blog-article-shell .blog-article-section {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+}
+
+.blog-article-shell .blog-article-section h2 {
+  margin: var(--space-2xl) 0 var(--space-md);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.blog-article-shell .blog-article-section h2:first-child {
+  margin-top: 0;
+}
+
+.blog-article-shell .blog-article-section h3 {
+  margin: var(--space-xl) 0 var(--space-xs);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.blog-article-shell .blog-article-section :is(p, ul, ol) {
+  margin: 0 0 var(--space-md);
+  line-height: 1.7;
+}
+
+.blog-article-shell .blog-article-section li + li {
+  margin-top: var(--space-xs);
+}
+
+.blog-article-shell .blog-article-section a:not(.button) {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  text-underline-offset: 0.18em;
+  background: none;
+}
+
+/* Foto's in een blog mogen breder dan de tekst: de foto's staan centraal. */
+.blog-article-shell .blog-article-section > .blog-figure {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 64rem;
+  margin: var(--space-2xl) 0;
+}
+
+.blog-article-shell .blog-figure img {
+  border-radius: var(--radius-photo);
+}
+
+.blog-article-shell .blog-figure--duo {
+  gap: var(--space-md);
+}
+
+.blog-article-shell .blog-quote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+
+.blog-article-shell .blog-quote blockquote p {
+  font-size: var(--text-lead);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.blog-article-shell .blog-quote figcaption {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+@media (max-width: 60rem) {
+  .blog-article-shell {
+    padding-top: 0;
+  }
+
+  .blog-article-shell .blog-article-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .blog-article-shell .blog-article-cover {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .blog-article-shell .blog-article-cover .slider-frame {
+    border-radius: 0;
+  }
+
+  .blog-article-shell .blog-article-section > .blog-figure {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .blog-article-shell .blog-figure img {
+    border-radius: 0;
+  }
+
+  .blog-article-shell .blog-figure--duo {
+    gap: var(--space-2xs);
+  }
+}
+
+/* ---------- Veelgestelde vragen (blogs en calculator): kop links, vragen rechts met lijnen ---------- */
+:is(.blog-article-shell, .shoot-shell) > .faq {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl) var(--space-3xl);
+  width: 100%;
+  max-width: none;
+  margin: var(--section-gap-s) 0 0;
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+:is(.blog-article-shell, .shoot-shell) > .faq + .faq {
+  margin-top: var(--space-2xl);
+}
+
+.faq .faq__intro {
+  gap: var(--space-md);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+}
+
+.faq .faq__titel {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+}
+
+.faq .faq__intro p {
+  max-width: 40ch;
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.faq .faq__knop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.faq .faq__knop:hover {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+
+.faq .faq__lijst {
+  gap: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.faq .faq__item,
+.faq .faq__item[open] {
+  border-bottom: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.faq .faq__vraag {
+  min-height: 56px;
+  padding: var(--space-md) 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.faq .faq__icoon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0;
+  background: none;
+}
+
+.faq .faq__vraag:hover .faq__icoon {
+  background: none;
+}
+
+.faq .faq__icoon::before,
+.faq .faq__icoon::after {
+  width: 1rem;
+  margin-left: -0.5rem;
+  background: var(--color-ink);
+}
+
+.faq .faq__antwoord {
+  padding: 0 var(--space-2xl) var(--space-lg) 0;
+}
+
+.faq .faq__antwoord :is(p, li),
+.faq .faq__opsomming {
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.faq .faq__antwoord a {
+  font-weight: 700;
+  text-decoration-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 60rem) {
+  :is(.blog-article-shell, .shoot-shell) > .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .faq .faq__antwoord {
+    padding-right: 0;
+  }
+}
+
+/* ---------- Calculatorpagina: kop in de huisstijl; de calculator houdt zijn eigen breedte ---------- */
+.shoot-shell .shoot-intro {
+  display: grid;
+  gap: var(--space-md);
+  padding: 0 0 var(--space-lg);
+}
+
+.shoot-shell .shoot-intro h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+}
+
+.shoot-shell .shoot-lead {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.shoot-shell :is(.shoot-start, .shoot-workspace, .shoot-success, .shoot-message) {
+  max-width: var(--content-width, 1060px);
+}
+
+.shoot-shell .shoot-footer {
+  margin-top: var(--space-2xl);
+}
+
+/* Contactband: ruimte tussen kop en tekst (de algemene p-regel zette die op nul). */
+.v2 .contact-band__lead {
+  margin-top: var(--space-lg);
+}
+
+/* Afwerking na de eerste controle. */
+.serie-shell .lees-meer {
+  margin-top: 0;
+  font-size: var(--text-md);
+  letter-spacing: 0;
+}
+
+.serie-shell .serie-hero {
+  margin-bottom: var(--space-xl);
+}
+
+.serie-shell .serie-next {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.blog-page-head {
+  margin-bottom: var(--space-xl);
+}
+
+.blog-page-shell .blog-wide__panel {
+  place-items: start;
+  justify-items: start;
+}
+
+.blog-page-shell .blog-wide__intro {
+  margin: 0;
+}
+
+/* Lange woorden in de blogtitel niet midden in het woord afbreken. */
+.blog-article-shell .blog-article-title {
+  font-size: clamp(2rem, 2.4vw + 1rem, 3.25rem);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.blog-article-shell .blog-figure {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.blog-article-shell .blog-article-section > .blog-figure--staand {
+  max-width: 30rem;
+}
+
+.shoot-shell .shoot-note {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* Mobiel: blogfoto's en seriefoto's echt van rand tot rand, zonder ronde hoeken. */
+@media (max-width: 60rem) {
+  .blog-article-shell .blog-article-cover {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .serie-shell .serie-photo,
+  .serie-shell .serie-photo img {
+    border-radius: 0;
+  }
+
+  .serie-shell .serie-hero {
+    margin-bottom: var(--space-lg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .blog-page-shell .blog-wide__image,
+  .blog-page-shell .blog-wide__trio {
+    max-width: none;
+  }
+}
+
+/* Recensie op de foto: ruimte voor het aanhalingsteken. */
+.serie-shell .serie-note.serie-recensie {
+  padding-left: 4rem;
+}
+
+/* Pijlen van de fotoslider: crème rondje met bruine pijl, rustig op elke foto. */
+.blog-article-shell .slider-control {
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.blog-article-shell .slider-control:hover {
+  background: var(--color-paper);
+}
+
+/* Homepage: één vaste maat witruimte tussen de secties, en minder gat onder de opening. */
+.v2 .work {
+  padding-top: var(--space-2xl);
+}
+
+.v2 .steps,
+.v2 .art {
+  padding-block: var(--section-gap-s);
+}
+
+/* ---------- Opdrachten-rij: pijlknoppen rechts naast de kop ---------- */
+.section-head--rail {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.section-head--rail > :not(.rail-nav) {
+  grid-column: 1;
+}
+
+.rail-nav {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.rail-nav[hidden],
+.rail-nav.is-static {
+  display: none;
+}
+
+.rail-nav__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.rail-nav__btn:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.rail-nav__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Op de telefoon veeg je gewoon opzij; de volgende foto steekt al in beeld. */
+@media (max-width: 40rem) {
+  .rail-nav {
+    display: none;
+  }
+}
+
+/* ---------- Seriepagina: afsluiter links, de rest van het verhaal rechts om uit te klappen ---------- */
+.serie-shell > .faq {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl) var(--space-3xl);
+  width: 100%;
+  max-width: none;
+  margin: var(--section-gap-s) 0 0;
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.serie-shell > .faq + .faq,
+.serie-shell > .faq + .serie-afsluiter {
+  margin-top: var(--space-2xl);
+}
+
+.serie-afsluiter__intro .button-primary {
+  margin-top: var(--space-xs);
+}
+
+.serie-verhaal__kop {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.serie-afsluiter .faq__antwoord p + p {
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 60rem) {
+  .serie-shell > .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.serie-afsluiter__intro .button-primary {
+  justify-self: start;
+}
+
+/* ---------- Tekst die verschijnt bij hover (alleen met een muis) ----------
+   Werkwijze: het cijfer en de titel staan er altijd, de uitleg verschijnt als je over de stap gaat.
+   Blogs: foto en titel staan er altijd, de intro en leestijd verschijnen bij hover of focus.
+   De tekst blijft in de pagina (alleen onzichtbaar), dus er verspringt niets en Google leest hem.
+   Op telefoons en tablets zonder muis, zonder JavaScript of met bewegingen uit staat alles er gewoon. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .steps__item {
+    cursor: default;
+  }
+
+  .steps__item::before {
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  .js-hover .steps__item p {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+
+  .js-hover .steps__item:hover::before {
+    color: var(--color-accent-2);
+  }
+
+  .js-hover .steps__item:hover p {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-hover .blog-page-shell .blog-wide__panel {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+
+  .js-hover .blog-page-shell .blog-wide:is(:hover, :focus-visible) .blog-wide__panel {
+    opacity: 1;
+    transform: none;
+  }
+}
+

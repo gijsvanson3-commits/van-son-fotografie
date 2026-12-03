@@ -728,3 +728,41 @@ if (!prefersReducedMotion.matches) {
     revealTargets.forEach((element) => element.classList.add("is-visible"));
   }
 }
+
+// Opdrachten-rij: pijlknoppen om opzij te bladeren. Niet iedereen weet dat je met twee vingers
+// of Shift + scrollwiel opzij kunt scrollen; met de knoppen werkt het voor iedereen.
+(function () {
+  const rail = document.getElementById("work-rail");
+  const navBar = document.querySelector("[data-rail-nav]");
+  if (!rail || !navBar) return;
+
+  const prev = navBar.querySelector("[data-rail-prev]");
+  const next = navBar.querySelector("[data-rail-next]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  navBar.hidden = false;
+
+  function step(direction) {
+    const tile = rail.querySelector(".work__item");
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    const tileWidth = tile ? tile.getBoundingClientRect().width + gap : rail.clientWidth * 0.8;
+    // Zoveel hele tegels als er in beeld passen, minstens één.
+    const amount = Math.max(1, Math.floor(rail.clientWidth / tileWidth)) * tileWidth;
+    // Nooit voorbij het begin of eind: Chrome negeert anders een vloeiende scroll met scroll-snap.
+    const max = rail.scrollWidth - rail.clientWidth;
+    const target = Math.min(max, Math.max(0, rail.scrollLeft + direction * amount));
+    rail.scrollTo({ left: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+
+  function update() {
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max;
+    navBar.classList.toggle("is-static", max <= 0);
+  }
+
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  rail.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();

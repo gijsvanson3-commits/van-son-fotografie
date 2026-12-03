@@ -57,6 +57,17 @@ function leesMeerKnop(id, label = 'Lees meer') {
         </button>`;
 }
 
+// De rest van het verhaal als uitklaplijst, net als de veelgestelde vragen: kop zichtbaar, tekst na een klik.
+// De tekst staat gewoon in de HTML, dus Google leest hem ook als het vak dicht is.
+function verhaalUitklap(blokken) {
+  return blokken.map((blok) => `<details class="faq__item">
+          <summary class="faq__vraag"><h2 class="serie-verhaal__kop">${esc(blok.kop)}</h2><span class="faq__icoon" aria-hidden="true"></span></summary>
+          <div class="faq__antwoord">
+            ${(blok.tekst ?? []).map((alinea) => `<p>${rich(alinea)}</p>`).join('\n            ')}
+          </div>
+        </details>`).join('\n        ');
+}
+
 const problems = [];
 
 function photo(file) {
@@ -403,14 +414,27 @@ function seriePage(serie, index) {
     ? `<h2 class="serie-cta__lead">${esc(afsluiter.kop)}</h2>
       <p class="serie-cta__text">${rich(afsluiter.tekst)}</p>`
     : `<p class="serie-cta__lead">${wall ? 'Benieuwd naar meer vrij werk?' : "Ook zo'n dag laten vastleggen?"}</p>`;
+  // Afsluiter links, de rest van het verhaal rechts als uitklaplijst (niet op de kunstmuur).
+  const ctaKnop = `<a class="button button-primary" href="/fotoshoot">Stel je fotoshoot samen &rarr;</a>`;
+  const verhaalLijst = (serie.verhaal ?? []).filter((blok) => !blok.vragen).slice(1);
   const cta = wall
     ? `    <section class="serie-cta">
       ${ctaLead}
       <a class="button button-primary" href="${instagram}">Bekijk mijn Instagram &rarr;</a>
     </section>`
-    : `    <section class="serie-cta">
+    : verhaalLijst.length
+      ? `    <section class="faq serie-afsluiter" aria-label="Meer over deze opdracht">
+      <div class="faq__intro serie-afsluiter__intro">
       ${ctaLead}
-      <a class="button button-primary" href="/fotoshoot">Stel je fotoshoot samen &rarr;</a>
+      ${ctaKnop}
+      </div>
+      <div class="faq__lijst">
+        ${verhaalUitklap(verhaalLijst)}
+      </div>
+    </section>`
+      : `    <section class="serie-cta">
+      ${ctaLead}
+      ${ctaKnop}
     </section>`;
 
   // Verhaal: het eerste blok staat er meteen, de rest klapt open met "Lees meer".
@@ -462,10 +486,9 @@ ${heroMedia}      <div class="serie-hero__text">
 ${wall ? '' : `        <div class="verhaal verhaal--start">
         ${verhaalStart}
         </div>
-        ${knop}
 `}      </div>
     </header>
-${wall ? '' : `\n${verhaalRest}\n`}
+
 ${wall ? `    <div class="kunst-gallery">
       <button class="kunst-nav kunst-nav--prev" type="button" aria-label="Vorige foto" hidden><span aria-hidden="true">&larr;</span></button>
       <div class="kunst-wall" tabindex="0" aria-label="Kunstmuur, scroll of gebruik de pijlen om alle foto's te zien">

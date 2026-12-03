@@ -66,23 +66,6 @@
   </header>
   <script src="/nav.js"></script>
 
-  <aside class="sun-nav" data-sun-nav aria-label="Snelle sectienavigatie">
-    <button class="sun-nav__button" type="button" aria-expanded="false" aria-controls="sun-nav-menu">
-      <span class="sun-nav__halo" aria-hidden="true"></span>
-      <span class="sun-nav__rays" aria-hidden="true"></span>
-      <span class="sun-nav__core" aria-hidden="true"></span>
-      <span class="sun-nav__sr">Open sectienavigatie</span>
-    </button>
-    <div class="sun-nav__menu" id="sun-nav-menu">
-      <a href="#about" data-sun-link>Over mij</a>
-      <a href="#commercial" data-sun-link>Opdrachten</a>
-      <a href="#art" data-sun-link>Kunst</a>
-      <a href="/galerij">Galerij</a>
-      <a href="/blogs">Blogs</a>
-      <a href="/fotoshoot">Prijscalculator</a>
-      <a href="#contact" data-sun-link>Contact</a>
-    </div>
-  </aside>
 
   <main>
     <section class="intro" aria-labelledby="intro-title">
@@ -105,13 +88,17 @@
     </section>
 
     <section id="commercial" class="work" aria-labelledby="home-work-title">
-      <div class="container section-head">
+      <div class="container section-head section-head--rail">
         <h2 id="home-work-title">Opdrachten</h2>
         <div class="section-head__aside prose">
           <p class="lead">Van 21 diners en festivals tot bruiloften en zakelijke portretten, door heel Nederland. Lees ook mijn tips over <a href="/blogs/evenementen-fotografie">evenementfotografie</a>.</p>
         </div>
+        <div class="rail-nav" data-rail-nav hidden>
+          <button class="rail-nav__btn" type="button" data-rail-prev aria-controls="work-rail" aria-label="Vorige series"><span aria-hidden="true">&larr;</span></button>
+          <button class="rail-nav__btn" type="button" data-rail-next aria-controls="work-rail" aria-label="Volgende series"><span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
-      <ul class="work__rail" tabindex="0" aria-label="Series, scroll opzij voor meer">
+      <ul class="work__rail" id="work-rail" tabindex="0" aria-label="Series, scroll opzij voor meer">
         <!-- galerij:opdrachten -->
         <li class="work__item">
           <a class="work-tile" href="/galerij/21-diner-zomeravond">
