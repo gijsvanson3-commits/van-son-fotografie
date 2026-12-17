@@ -58,14 +58,14 @@ body.v2 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.1;
   color: var(--color-ink);
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
 
-.v2 h1 { font-size: var(--text-display-s); max-width: 16ch; overflow-wrap: normal; hyphens: manual; }
+.v2 h1 { font-size: var(--text-display-s); max-width: 24ch; overflow-wrap: normal; hyphens: manual; }
 .v2 h2 { font-size: var(--text-section); max-width: 22ch; }
 .v2 h3 { font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; }
 
@@ -861,7 +861,7 @@ body.v2 {
   display: block;
   margin: 0 0 var(--space-xl);
   color: var(--color-ink);
-  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.95;
@@ -1583,7 +1583,7 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
   font-size: var(--text-section);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -1841,7 +1841,7 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
   font-size: var(--text-display-s);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.1;
   hyphens: manual;
   text-wrap: balance;
 }
@@ -2040,7 +2040,7 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
   font-size: var(--text-section);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.1;
 }
 
 .faq .faq__intro p {
@@ -2151,7 +2151,7 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
   font-size: var(--text-display-s);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.1;
 }
 
 .shoot-shell .shoot-lead {
@@ -2205,7 +2205,7 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
 
 /* Lange woorden in de blogtitel niet midden in het woord afbreken. */
 .blog-article-shell .blog-article-title {
-  font-size: clamp(2rem, 2.4vw + 1rem, 3.25rem);
+  font-size: var(--text-display-s);
   overflow-wrap: normal;
   word-break: normal;
 }
