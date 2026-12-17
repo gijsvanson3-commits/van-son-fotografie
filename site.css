@@ -2444,3 +2444,42 @@ body.v2.js-ready :is(.about-media, .copy-block, .home-work__item, .home-art__wal
     transform: none;
   }
 }
+
+/* ---------- Footer: kleine regel met voorwaarden, privacy en KVK ---------- */
+.site-foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-lg);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.site-foot__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-muted) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.site-foot__legal a:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+
+/* Op de telefoon minstens 14 pixels tekst en 44 pixels tikhoogte. */
+@media (max-width: 60rem) {
+  .site-foot__legal {
+    font-size: var(--text-sm);
+  }
+
+  .site-foot__legal a {
+    min-height: 44px;
+  }
+}
